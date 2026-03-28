@@ -1,9 +1,12 @@
 package net.dice7000.flyine3g.common.entity;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
@@ -13,6 +16,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -101,6 +105,9 @@ public class FlyingValine3gEntity extends Monster {
     }
     public void setAttackCount(int attackCount) {
         this.attackCount = attackCount;
+    }
+    public static boolean checkSpawnRules(EntityType<FlyingValine3gEntity> type, LevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
+        return level.getBlockState(pos.below()).isSolid() && level.getRawBrightness(pos, 0) > 8;
     }
 
     public static class FV3GMoveControl extends MoveControl {
